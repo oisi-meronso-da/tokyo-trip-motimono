@@ -78,6 +78,9 @@
   .sub-list li{border-top:none;}
   .sub-list label{padding:9px 14px;}
   .sub-list .name{font-size:.95rem;}
+  .no-check{display:flex; align-items:baseline; gap:10px; padding:9px 14px 9px 50px; color:var(--muted);}
+  .no-check .name{font-size:.95rem;}
+
 
   .reset{
     display:block; margin:22px auto 0; padding:10px 22px;
@@ -135,10 +138,46 @@
         <div class="group-head"><span class="group-name">25日分</span><button type="button" class="group-toggle" data-group="clothes-d25">全部チェック</button></div>
         <ul class="sub-list">
           <li><label><input type="checkbox" data-id="clothes-d25-tops"><span class="item"><span class="name">トップス</span></span></label></li>
-          <li><label><input type="checkbox" data-id="clothes-d25-pants"><span class="item"><span class="name">パンツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d25-zubon"><span class="item"><span class="name">ズボン</span></span></label></li>
           <li><label><input type="checkbox" data-id="clothes-d25-shirt"><span class="item"><span class="name">シャツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d25-pants"><span class="item"><span class="name">パンツ</span></span></label></li>
           <li><label><input type="checkbox" data-id="clothes-d25-socks"><span class="item"><span class="name">靴下</span></span></label></li>
-          <li><label><input type="checkbox" data-id="clothes-d25-under"><span class="item"><span class="name">下着</span></span></label></li>
+          <li><div class="no-check"><span class="name">羽織</span><span class="note">チェック不要</span></div></li>
+        </ul>
+      </li>
+      <li class="group">
+        <div class="group-head"><span class="group-name">26日分</span><button type="button" class="group-toggle" data-group="clothes-d26">全部チェック</button></div>
+        <ul class="sub-list">
+          <li><label><input type="checkbox" data-id="clothes-d26-tops"><span class="item"><span class="name">トップス</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d26-zubon"><span class="item"><span class="name">ズボン</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d26-shirt"><span class="item"><span class="name">シャツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d26-pants"><span class="item"><span class="name">パンツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d26-socks"><span class="item"><span class="name">靴下</span></span></label></li>
+          <li><div class="no-check"><span class="name">羽織</span><span class="note">チェック不要</span></div></li>
+        </ul>
+      </li>
+      <li class="group">
+        <div class="group-head"><span class="group-name">27日分</span><button type="button" class="group-toggle" data-group="clothes-d27">全部チェック</button></div>
+        <ul class="sub-list">
+          <li><label><input type="checkbox" data-id="clothes-d27-tops"><span class="item"><span class="name">トップス</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d27-zubon"><span class="item"><span class="name">ズボン</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d27-shirt"><span class="item"><span class="name">シャツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d27-pants"><span class="item"><span class="name">パンツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d27-socks"><span class="item"><span class="name">靴下</span></span></label></li>
+          <li><div class="no-check"><span class="name">羽織</span><span class="note">チェック不要</span></div></li>
+        </ul>
+      </li>
+      <li class="group">
+        <div class="group-head"><span class="group-name">予備</span><button type="button" class="group-toggle" data-group="clothes-spare">全部チェック</button></div>
+        <ul class="sub-list">
+          <li><label><input type="checkbox" data-id="clothes-spare-tops"><span class="item"><span class="name">トップス</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-spare-zubon"><span class="item"><span class="name">ズボン</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-spare-shirt"><span class="item"><span class="name">シャツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-spare-pants"><span class="item"><span class="name">パンツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-spare-socks"><span class="item"><span class="name">靴下</span></span></label></li>
+          <li><div class="no-check"><span class="name">羽織</span><span class="note">チェック不要</span></div></li>
+        </ul>
+      </li>
         </ul>
       </li>
       <li class="group">
@@ -198,7 +237,7 @@
 </div>
 
 <script>
-  const KEY = "tokyo-trip-motimono-v2";
+  const KEY = "tokyo-trip-motimono-v3";
   const boxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
   const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
 
