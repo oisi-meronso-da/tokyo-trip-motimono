@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東京旅行 持ち物チェックリスト</title>
+<style>
+  :root{
+    --bg:#0f1622; --card:#1a2436; --card2:#212f47; --text:#eef2f8; --muted:#9fb0c7;
+    --accent:#4fc3d9; --accent2:#ffb35c; --line:#2c3c58; --done:#5fd68b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    background:linear-gradient(180deg,#0b111d 0%,var(--bg) 240px);
+    color:var(--text); min-height:100vh; padding:20px 14px 48px;
+  }
+  .wrap{max-width:560px; margin:0 auto;}
+  header{padding:10px 4px 18px;}
+  h1{font-size:1.45rem; letter-spacing:.04em;}
+  .sub{color:var(--muted); font-size:.85rem; margin-top:6px; line-height:1.6;}
+  .progress-box{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:14px 16px; margin-bottom:16px;
+  }
+  .progress-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;}
+  .progress-top .label{font-size:.85rem; color:var(--muted);}
+  .progress-top .count{font-size:1.1rem; font-weight:700;}
+  .bar{height:10px; background:#0d1524; border-radius:99px; overflow:hidden;}
+  .bar-fill{height:100%; width:0%; border-radius:99px;
+    background:linear-gradient(90deg,var(--accent),var(--done));
+    transition:width .35s ease;}
+  .done-msg{display:none; margin-top:10px; color:var(--done); font-weight:700; font-size:.95rem;}
+  section{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:6px 0; margin-bottom:14px; overflow:hidden;
+  }
+  h2{
+    font-size:.92rem; padding:12px 16px 8px; color:var(--accent);
+    letter-spacing:.06em;
+  }
+  ul{list-style:none;}
+  li{border-top:1px solid var(--line);}
+  li:first-child{border-top:none;}
+  label{
+    display:flex; align-items:flex-start; gap:12px; padding:13px 16px;
+    cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  label:active{background:var(--card2);}
+  input[type="checkbox"]{
+    appearance:none; -webkit-appearance:none; flex:0 0 auto;
+    width:24px; height:24px; margin-top:1px; border-radius:7px;
+    border:2px solid var(--muted); background:transparent; cursor:pointer;
+    position:relative; transition:background .15s,border-color .15s;
+  }
+  input[type="checkbox"]:checked{background:var(--done); border-color:var(--done);}
+  input[type="checkbox"]:checked::after{
+    content:""; position:absolute; left:7px; top:3px;
+    width:6px; height:11px; border:solid #0b111d;
+    border-width:0 3px 3px 0; transform:rotate(45deg);
+  }
+  .item{flex:1;}
+  .name{font-size:1rem; line-height:1.45;}
+  .note{font-size:.8rem; color:var(--muted); margin-top:2px; line-height:1.55;}
+  li.checked .name{color:var(--muted); text-decoration:line-through;}
+  .warn{color:var(--accent2);}
+  .reset{
+    display:block; margin:22px auto 0; padding:10px 22px;
+    background:transparent; color:var(--muted); border:1px solid var(--line);
+    border-radius:99px; font-size:.85rem; cursor:pointer;
+  }
+  footer{color:var(--muted); font-size:.78rem; text-align:center; margin-top:18px; line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🧳 東京旅行 持ち物チェックリスト</h1>
+    <p class="sub">2026年12月24日〜27日・3泊4日<br>チェックはこの端末に自動で保存されるよ。</p>
+  </header>
+
+  <div class="progress-box">
+    <div class="progress-top">
+      <span class="label">準備の進み具合</span>
+      <span class="count"><span id="doneCount">0</span> / <span id="totalCount">0</span></span>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <p class="done-msg" id="doneMsg">全部そろった！行ってらっしゃい ✈️</p>
+  </div>
+
+  <section>
+    <h2>💴 お金・大事なもの</h2>
+    <ul>
+      <li><label><input type="checkbox" data-id="money"><span class="item"><span class="name">お金 2万円分</span><span class="note">ICカードに5,000円チャージ＋現金1万5,000円（日ごとに分けて）</span></span></label></li>
+      <li><label><input type="checkbox" data-id="ic"><span class="item"><span class="name">ICカード（チャージ済みか確認）</span></span></label></li>
+      <li><label><input type="checkbox" data-id="id"><span class="item"><span class="name">学生証か保険証</span><span class="note">飛行機の搭乗手続きの本人確認用</span></span></label></li>
+      <li><label><input type="checkbox" data-id="sky"><span class="item"><span class="name">SHIBUYA SKYチケット画面</span><span class="note">QRコードを表示できるか確認＋スクショも撮っておく</span></span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>📱 ガジェット</h2>
+    <ul>
+      <li><label><input type="checkbox" data-id="phone"><span class="item"><span class="name">スマホ</span></span></label></li>
+      <li><label><input type="checkbox" data-id="charger"><span class="item"><span class="name">スマホの充電器とケーブル</span></span></label></li>
+      <li><label><input type="checkbox" data-id="battery"><span class="item"><span class="name">モバイルバッテリー（Anker Zolo 10000mAh）</span><span class="note"><span class="warn">飛行機では預け荷物に入れず、手荷物で機内へ</span></span></span></label></li>
+      <li><label><input type="checkbox" data-id="headphone"><span class="item"><span class="name">ヘッドホン（Soundcore Q45）</span><span class="note">充電も忘れずに</span></span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🧥 服</h2>
+    <ul>
+      <li><label><input type="checkbox" data-id="coat"><span class="item"><span class="name">コート</span><span class="note">26日のSHIBUYA SKYは屋上で風が強い予報。しっかり防寒を</span></span></label></li>
+      <li><label><input type="checkbox" data-id="gloves"><span class="item"><span class="name">手袋</span></span></label></li>
+      <li><label><input type="checkbox" data-id="clothes"><span class="item"><span class="name">着替え（ほぼ4泊分）</span><span class="note">下着・靴下も忘れずに。24日は暖かめの予報だから脱ぎ着できる重ね着が便利</span></span></label></li>
+      <li><label><input type="checkbox" data-id="shoes"><span class="item"><span class="name">履き慣れたスニーカー</span><span class="note">25日は雨予報。濡れても大丈夫な靴だと安心</span></span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🩹 ケア用品</h2>
+    <ul>
+      <li><label><input type="checkbox" data-id="shippu"><span class="item"><span class="name">湿布</span><span class="note">歩く量が多いから多めに</span></span></label></li>
+      <li><label><input type="checkbox" data-id="bandaid"><span class="item"><span class="name">絆創膏</span></span></label></li>
+      <li><label><input type="checkbox" data-id="toothbrush"><span class="item"><span class="name">歯ブラシ</span><span class="note">ホテルにもあるけど、使い慣れたものがあれば</span></span></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>🎒 その他</h2>
+    <ul>
+      <li><label><input type="checkbox" data-id="ecobag"><span class="item"><span class="name">エコバッグ</span><span class="note">秋葉原・池袋の買い物用</span></span></label></li>
+      <li><label><input type="checkbox" data-id="laundry"><span class="item"><span class="name">汚れ物袋</span></span></label></li>
+      <li><label><input type="checkbox" data-id="goshuin"><span class="item"><span class="name">御朱印帳（持っていれば）</span><span class="note">須賀神社用</span></span></label></li>
+    </ul>
+  </section>
+
+  <button class="reset" id="resetBtn">チェックを全部外す</button>
+  <footer>パジャマはアパホテルにあるから不要。傘も入れない前提だよ。</footer>
+</div>
+
+<script>
+  const KEY = "tokyo-trip-motimono-v1";
+  const boxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+  const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+
+  function render(){
+    let done = 0;
+    boxes.forEach(b => {
+      b.checked = !!saved[b.dataset.id];
+      b.closest("li").classList.toggle("checked", b.checked);
+      if (b.checked) done++;
+    });
+    document.getElementById("doneCount").textContent = done;
+    document.getElementById("totalCount").textContent = boxes.length;
+    document.getElementById("barFill").style.width =
+      (boxes.length ? (done / boxes.length * 100) : 0) + "%";
+    document.getElementById("doneMsg").style.display =
+      (done === boxes.length && boxes.length) ? "block" : "none";
+  }
+
+  boxes.forEach(b => b.addEventListener("change", () => {
+    saved[b.dataset.id] = b.checked;
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    render();
+  }));
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("チェックを全部外す？")) return;
+    boxes.forEach(b => saved[b.dataset.id] = false);
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
