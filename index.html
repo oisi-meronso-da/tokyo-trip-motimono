@@ -78,6 +78,9 @@
   .sub-list li{border-top:none;}
   .sub-list label{padding:9px 14px;}
   .sub-list .name{font-size:.95rem;}
+
+  .day-label{display:flex; align-items:center; gap:10px; padding:0; cursor:pointer;}
+  .day-label input[type="checkbox"]{width:22px; height:22px;}
   .no-check{display:flex; align-items:baseline; gap:10px; padding:9px 14px 9px 50px; color:var(--muted);}
   .no-check .name{font-size:.95rem;}
 
@@ -135,7 +138,7 @@
         <div class="group-head main"><span class="group-name">👕 着替え</span></div>
         <ul class="sub-list">
       <li class="group">
-        <div class="group-head"><span class="group-name">25日分</span><button type="button" class="group-toggle" data-group="clothes-d25">全部チェック</button></div>
+        <div class="group-head"><label class="day-label"><input type="checkbox" class="day-check" data-day="25日分"><span class="group-name">25日分</span></label><button type="button" class="group-toggle" data-group="clothes-d25">全部チェック</button></div>
         <ul class="sub-list">
           <li><label><input type="checkbox" data-id="clothes-d25-tops"><span class="item"><span class="name">トップス</span></span></label></li>
           <li><label><input type="checkbox" data-id="clothes-d25-zubon"><span class="item"><span class="name">ズボン</span></span></label></li>
@@ -146,7 +149,7 @@
         </ul>
       </li>
       <li class="group">
-        <div class="group-head"><span class="group-name">26日分</span><button type="button" class="group-toggle" data-group="clothes-d26">全部チェック</button></div>
+        <div class="group-head"><label class="day-label"><input type="checkbox" class="day-check" data-day="26日分"><span class="group-name">26日分</span></label><button type="button" class="group-toggle" data-group="clothes-d26">全部チェック</button></div>
         <ul class="sub-list">
           <li><label><input type="checkbox" data-id="clothes-d26-tops"><span class="item"><span class="name">トップス</span></span></label></li>
           <li><label><input type="checkbox" data-id="clothes-d26-zubon"><span class="item"><span class="name">ズボン</span></span></label></li>
@@ -157,7 +160,7 @@
         </ul>
       </li>
       <li class="group">
-        <div class="group-head"><span class="group-name">27日分</span><button type="button" class="group-toggle" data-group="clothes-d27">全部チェック</button></div>
+        <div class="group-head"><label class="day-label"><input type="checkbox" class="day-check" data-day="27日分"><span class="group-name">27日分</span></label><button type="button" class="group-toggle" data-group="clothes-d27">全部チェック</button></div>
         <ul class="sub-list">
           <li><label><input type="checkbox" data-id="clothes-d27-tops"><span class="item"><span class="name">トップス</span></span></label></li>
           <li><label><input type="checkbox" data-id="clothes-d27-zubon"><span class="item"><span class="name">ズボン</span></span></label></li>
@@ -168,7 +171,7 @@
         </ul>
       </li>
       <li class="group">
-        <div class="group-head"><span class="group-name">予備</span><button type="button" class="group-toggle" data-group="clothes-spare">全部チェック</button></div>
+        <div class="group-head"><label class="day-label"><input type="checkbox" class="day-check" data-day="予備"><span class="group-name">予備</span></label><button type="button" class="group-toggle" data-group="clothes-spare">全部チェック</button></div>
         <ul class="sub-list">
           <li><label><input type="checkbox" data-id="clothes-spare-tops"><span class="item"><span class="name">トップス</span></span></label></li>
           <li><label><input type="checkbox" data-id="clothes-spare-zubon"><span class="item"><span class="name">ズボン</span></span></label></li>
@@ -206,7 +209,8 @@
 
 <script>
   const KEY = "tokyo-trip-motimono-v3";
-  const boxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
+  const boxes = Array.from(document.querySelectorAll('input[type="checkbox"]:not(.day-check)'));
+  const dayBoxes = Array.from(document.querySelectorAll('.day-check'));
   const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
 
   function render(){
@@ -220,6 +224,7 @@
     document.getElementById("totalCount").textContent = boxes.length;
     document.getElementById("barFill").style.width =
       (boxes.length ? (done / boxes.length * 100) : 0) + "%";
+    syncDays();
     document.getElementById("doneMsg").style.display =
       (done === boxes.length && boxes.length) ? "block" : "none";
   }
@@ -238,6 +243,21 @@
   });
 
 
+
+  const dayMap = {"25日分":"clothes-d25-","26日分":"clothes-d26-","27日分":"clothes-d27-","予備":"clothes-spare-"};
+  function syncDays(){
+    dayBoxes.forEach(db => {
+      const targets = boxes.filter(b => b.dataset.id.startsWith(dayMap[db.dataset.day]));
+      db.checked = targets.length && targets.every(b => saved[b.dataset.id]);
+      db.indeterminate = !db.checked && targets.some(b => saved[b.dataset.id]);
+    });
+  }
+  dayBoxes.forEach(db => db.addEventListener("change", () => {
+    boxes.filter(b => b.dataset.id.startsWith(dayMap[db.dataset.day]))
+      .forEach(b => saved[b.dataset.id] = db.checked);
+    localStorage.setItem(KEY, JSON.stringify(saved));
+    render();
+  }));
   document.querySelectorAll(".group-toggle").forEach(btn => {
     btn.addEventListener("click", () => {
       const prefix = btn.dataset.group + "-";
