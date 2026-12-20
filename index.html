@@ -64,6 +64,21 @@
   .note{font-size:.8rem; color:var(--muted); margin-top:2px; line-height:1.55;}
   li.checked .name{color:var(--muted); text-decoration:line-through;}
   .warn{color:var(--accent2);}
+
+  .group{border-top:1px solid var(--line);}
+  .group-head{display:flex; justify-content:space-between; align-items:center; padding:12px 16px 4px;}
+  .group-head.main{padding-top:14px;}
+  .group-name{font-weight:700; font-size:.98rem;}
+  .group-head:not(.main) .group-name{color:var(--accent2); font-size:.9rem;}
+  .group-toggle{
+    background:transparent; color:var(--muted); border:1px solid var(--line);
+    border-radius:99px; font-size:.72rem; padding:4px 10px; cursor:pointer;
+  }
+  .sub-list{margin-left:18px; border-left:2px solid var(--line);}
+  .sub-list li{border-top:none;}
+  .sub-list label{padding:9px 14px;}
+  .sub-list .name{font-size:.95rem;}
+
   .reset{
     display:block; margin:22px auto 0; padding:10px 22px;
     background:transparent; color:var(--muted); border:1px solid var(--line);
@@ -113,7 +128,51 @@
     <ul>
       <li><label><input type="checkbox" data-id="coat"><span class="item"><span class="name">コート</span><span class="note">26日のSHIBUYA SKYは屋上で風が強い予報。しっかり防寒を</span></span></label></li>
       <li><label><input type="checkbox" data-id="gloves"><span class="item"><span class="name">手袋</span></span></label></li>
-      <li><label><input type="checkbox" data-id="clothes"><span class="item"><span class="name">着替え（ほぼ4泊分）</span><span class="note">下着・靴下も忘れずに。24日は暖かめの予報だから脱ぎ着できる重ね着が便利</span></span></label></li>
+      <li class="group">
+        <div class="group-head main"><span class="group-name">👕 着替え</span></div>
+        <ul class="sub-list">
+      <li class="group">
+        <div class="group-head"><span class="group-name">25日分</span><button type="button" class="group-toggle" data-group="clothes-d25">全部チェック</button></div>
+        <ul class="sub-list">
+          <li><label><input type="checkbox" data-id="clothes-d25-tops"><span class="item"><span class="name">トップス</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d25-pants"><span class="item"><span class="name">パンツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d25-shirt"><span class="item"><span class="name">シャツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d25-socks"><span class="item"><span class="name">靴下</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d25-under"><span class="item"><span class="name">下着</span></span></label></li>
+        </ul>
+      </li>
+      <li class="group">
+        <div class="group-head"><span class="group-name">26日分</span><button type="button" class="group-toggle" data-group="clothes-d26">全部チェック</button></div>
+        <ul class="sub-list">
+          <li><label><input type="checkbox" data-id="clothes-d26-tops"><span class="item"><span class="name">トップス</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d26-pants"><span class="item"><span class="name">パンツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d26-shirt"><span class="item"><span class="name">シャツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d26-socks"><span class="item"><span class="name">靴下</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d26-under"><span class="item"><span class="name">下着</span></span></label></li>
+        </ul>
+      </li>
+      <li class="group">
+        <div class="group-head"><span class="group-name">27日分</span><button type="button" class="group-toggle" data-group="clothes-d27">全部チェック</button></div>
+        <ul class="sub-list">
+          <li><label><input type="checkbox" data-id="clothes-d27-tops"><span class="item"><span class="name">トップス</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d27-pants"><span class="item"><span class="name">パンツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d27-shirt"><span class="item"><span class="name">シャツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d27-socks"><span class="item"><span class="name">靴下</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-d27-under"><span class="item"><span class="name">下着</span></span></label></li>
+        </ul>
+      </li>
+      <li class="group">
+        <div class="group-head"><span class="group-name">予備</span><button type="button" class="group-toggle" data-group="clothes-spare">全部チェック</button></div>
+        <ul class="sub-list">
+          <li><label><input type="checkbox" data-id="clothes-spare-tops"><span class="item"><span class="name">トップス</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-spare-pants"><span class="item"><span class="name">パンツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-spare-shirt"><span class="item"><span class="name">シャツ</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-spare-socks"><span class="item"><span class="name">靴下</span></span></label></li>
+          <li><label><input type="checkbox" data-id="clothes-spare-under"><span class="item"><span class="name">下着</span></span></label></li>
+        </ul>
+      </li>
+        </ul>
+      </li>
       <li><label><input type="checkbox" data-id="shoes"><span class="item"><span class="name">履き慣れたスニーカー</span><span class="note">25日は雨予報。濡れても大丈夫な靴だと安心</span></span></label></li>
     </ul>
   </section>
@@ -123,7 +182,6 @@
     <ul>
       <li><label><input type="checkbox" data-id="shippu"><span class="item"><span class="name">湿布</span><span class="note">歩く量が多いから多めに</span></span></label></li>
       <li><label><input type="checkbox" data-id="bandaid"><span class="item"><span class="name">絆創膏</span></span></label></li>
-      <li><label><input type="checkbox" data-id="toothbrush"><span class="item"><span class="name">歯ブラシ</span><span class="note">ホテルにもあるけど、使い慣れたものがあれば</span></span></label></li>
     </ul>
   </section>
 
@@ -132,7 +190,6 @@
     <ul>
       <li><label><input type="checkbox" data-id="ecobag"><span class="item"><span class="name">エコバッグ</span><span class="note">秋葉原・池袋の買い物用</span></span></label></li>
       <li><label><input type="checkbox" data-id="laundry"><span class="item"><span class="name">汚れ物袋</span></span></label></li>
-      <li><label><input type="checkbox" data-id="goshuin"><span class="item"><span class="name">御朱印帳（持っていれば）</span><span class="note">須賀神社用</span></span></label></li>
     </ul>
   </section>
 
@@ -141,7 +198,7 @@
 </div>
 
 <script>
-  const KEY = "tokyo-trip-motimono-v1";
+  const KEY = "tokyo-trip-motimono-v2";
   const boxes = Array.from(document.querySelectorAll('input[type="checkbox"]'));
   const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
 
@@ -171,6 +228,18 @@
     boxes.forEach(b => saved[b.dataset.id] = false);
     localStorage.setItem(KEY, JSON.stringify(saved));
     render();
+  });
+
+
+  document.querySelectorAll(".group-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const prefix = btn.dataset.group + "-";
+      const targets = boxes.filter(b => b.dataset.id.startsWith(prefix));
+      const allOn = targets.every(b => saved[b.dataset.id]);
+      targets.forEach(b => saved[b.dataset.id] = !allOn);
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      render();
+    });
   });
 
   render();
